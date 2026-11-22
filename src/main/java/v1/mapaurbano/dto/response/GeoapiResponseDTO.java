@@ -1,4 +1,10 @@
 package v1.mapaurbano.dto.response;
 
-public class GeoapiResponseDTO {
-}
+import java.math.BigDecimal;
+
+public record GeoapiResponseDTO (
+
+        BigDecimal longitude,
+        BigDecimal latitude
+
+){}

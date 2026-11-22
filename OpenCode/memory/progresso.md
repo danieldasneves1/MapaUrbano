@@ -58,8 +58,8 @@
 - **Transição de Status**: Não há endpoint ou serviço acionado para mudar o status de uma ocorrência (usando `AtualizarStatusDTO`) e registrar no `HistoricoStatus`.
 
 ### 2.3. Módulos e Classes Pendentes / Não Implementados
-- **`GeoapiService` e `GeoapiResponseDTO`**: Classes criadas vazias. Falta implementar o consumo de serviço de geocodificação para preencher automaticamente `latitude` e `longitude` ao registrar uma ocorrência.
-- **`WebClientConfig`**: Classe de configuração de cliente REST vazia (necessária para instanciar o `RestClient` ou `RestTemplate` da GeoAPI).
+- **`GeoapiService` e `GeoapiResponseDTO`**: Implementados. Consomem a Geoapify (`/search`) via `WebClient` e retornam `latitude`/`longitude`, já integrados ao fluxo de criação em `OcorrenciaService.criar`.
+- **`WebClientConfig`**: Implementado. Configura `ConnectionProvider` (pool `geoapi-pool`) e `WebClient` com `baseUrl` de `geoapi.url` e timeouts de conexão/resposta.
 - **`HistoricoStatusService`**: Classe vazia. Necessário implementar a persistência de alterações de status e consulta do histórico de uma ocorrência.
 - **`EstatisticaService` e `EstatisticaController`**: Métodos vazios sem implementação da lógica de agregação por categoria, bairro e métricas temporais.
 - **`OpenAPIConfig`**: Classe vazia; documentação OpenAPI/Swagger ainda não configurada.

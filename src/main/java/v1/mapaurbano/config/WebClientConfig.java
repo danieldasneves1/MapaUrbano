@@ -20,9 +20,6 @@ public class WebClientConfig {
     @Value("${geoapi.url}")
     private String url;
 
-    @Value("${geoapi.keyapi}")
-    private String keyApi;
-
     @Bean
     public ConnectionProvider connectionProvider(){
         return ConnectionProvider.builder("geoapi-pool")

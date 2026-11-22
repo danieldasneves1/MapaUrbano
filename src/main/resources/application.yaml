@@ -23,12 +23,12 @@ spring:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
-  logging:
-    level:
-      org:
-        springframework:
-          security: DEBUG
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
 
-  geoapi:
-    url: "https://api.geoapify.com/v1/geocode"
-    keyapi: ${GEOAPI_KEY}
+geoapi:
+  url: "https://api.geoapify.com/v1/geocode"
+  keyapi: ${GEOAPI_KEY}
