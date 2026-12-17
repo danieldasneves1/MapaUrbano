@@ -25,14 +25,14 @@ public class OcorrenciaController {
         return ResponseEntity.ok(ocorrencia);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping
     public ResponseEntity<List<OcorrenciaResponseDTO>> listarOcorrenciasPorId(@AuthenticationPrincipal Usuario usuario){
         List<OcorrenciaResponseDTO> ocorrencias = ocorrenciaService.buscar(usuario);
 
         return ResponseEntity.ok(ocorrencias);
     }
 
-    @PutMapping("/atualizar")
+    @PutMapping("/atualizar/{id}")
     public ResponseEntity<OcorrenciaResponseDTO> atualizar(@PathVariable Long id,
                                                            @RequestBody OcorrenciaRequestDTO ocorrenciaRequestDTO,
                                                            @AuthenticationPrincipal Usuario usuario){
@@ -41,7 +41,7 @@ public class OcorrenciaController {
         return ResponseEntity.ok(ocorrencia);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public void deletar(@PathVariable Long id){
         ocorrenciaService.deletar(id);
 

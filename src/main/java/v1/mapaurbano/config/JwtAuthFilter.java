@@ -54,6 +54,6 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(@NonNull HttpServletRequest request) throws ServletException{
         String path = request.getRequestURI();
-        return path.startsWith("/auth");
+        return "POST".equals(request.getMethod()) && (path.equals("/auth/cadastrar") || (path.equals("/auth/login")));
     }
 }

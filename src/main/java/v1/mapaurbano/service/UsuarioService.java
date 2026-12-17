@@ -40,10 +40,15 @@ public class UsuarioService {
                 throw new GlobalExceptionHandler("email do usuario ja cadastrado");
             }
 
+            String uf = usuarioRequestDTO.uf().toUpperCase().trim();
+            String cidade = usuarioRequestDTO.cidade().trim();
+
             Usuario usuario = Usuario.builder()
                     .nome(usuarioRequestDTO.nome())
                     .email(usuarioRequestDTO.email())
                     .senha(passwordEncoder.encode(usuarioRequestDTO.senha()))
+                    .Uf(uf)
+                    .cidade(cidade)
                     .role(Role.ROLE_USER)
                     .build();
 
@@ -108,14 +113,20 @@ public class UsuarioService {
 
     //atualizar perfil de usuario
     public UsuarioResponseDTO atualizar(Long id, UsuarioRequestDTO usuarioRequestDTO){
-        if(usuarioRequestDTO.email() == null || usuarioRepository.existsById(id) == false){
+        if(usuarioRequestDTO.email() == null || usuarioRepository.existsById(id) == false) {
             throw new UsernameNotFoundException("usuario nao encontrado");
         }
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new UsernameNotFoundException("usuario nao encontrado"));
 
-        Usuario usuario = Usuario.builder()
-                .nome(usuarioRequestDTO.nome())
-                .email(usuarioRequestDTO.email())
-                .build();
+        String uf = usuarioRequestDTO.uf().toUpperCase().trim();
+        String cidade = usuarioRequestDTO.cidade().trim();
+
+        usuario.setEmail(usuarioRequestDTO.email());
+        usuario.setNome(usuarioRequestDTO.nome());
+        usuario.setUf(uf);
+        usuario.setCidade(cidade);
+
 
         usuario = usuarioRepository.save(usuario);
 
@@ -129,5 +140,13 @@ public class UsuarioService {
                 .orElseThrow(() -> new GlobalExceptionHandler("usuario nao encontrado"));
 
         usuarioRepository.deleteById(id);
+    }
+
+    //me
+    public UsuarioResponseDTO me(Usuario usuario){
+        if(usuario == null){
+            throw new UsernameNotFoundException("usuario nao encontrado");
+        }
+        return UsuarioResponseDTO.fromEntity(usuario);
     }
 }

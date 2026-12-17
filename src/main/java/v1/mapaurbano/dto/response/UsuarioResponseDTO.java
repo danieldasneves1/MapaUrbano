@@ -10,7 +10,9 @@ public record UsuarioResponseDTO(
         Long id,
         String nome,
         String email,
-        String role
+        String role,
+        String uf,
+        String cidade
 
 ) {
 
@@ -23,6 +25,8 @@ public record UsuarioResponseDTO(
                .nome(usuario.getNome())
                .email(usuario.getEmail())
                .role(String.valueOf(usuario.getRole()))
+               .uf(usuario.getUf())
+               .cidade(usuario.getCidade())
                .build();
     }
 

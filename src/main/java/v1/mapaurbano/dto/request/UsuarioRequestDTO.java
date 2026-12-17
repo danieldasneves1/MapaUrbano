@@ -13,6 +13,13 @@ public record UsuarioRequestDTO(
 
         @NotBlank(message = "a senha deve ser obrigatoria")
         @Size(min = 6, message = "a senha deve ter no minimo 6 caracteres")
-        String senha
+        String senha,
+
+        @NotBlank(message = "UF deve ser obrigatorio")
+        @Size(min = 2, max = 2, message = "uf deve ter no minimo 2 caracteres")
+        String uf,
+
+        @NotBlank(message = "cidade deve ser obrigatoria")
+        String cidade
 
 ) {}

@@ -33,6 +33,12 @@ public class Usuario implements UserDetails {
     @Column(name = "senha", nullable = false)
     private String senha;
 
+    @Column(name = "UF", nullable = false)
+    private String Uf;
+
+    @Column(name = "cidade", nullable = false)
+    private String cidade;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
